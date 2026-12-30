@@ -9,12 +9,11 @@
   const CONFIG = {
     CHROME_WEB_STORE_URL:
       "https://chromewebstore.google.com/detail/veil-for-x-%E2%80%94-media-hider/fnmocnhjeehnmclcpffombnbceieolbl",
-    GITHUB_REPO_URL: "https://github.com/taofengno1/x-media-hider",
   };
 
   function wireInstallLinks() {
-    const targetUrl = CONFIG.CHROME_WEB_STORE_URL || CONFIG.GITHUB_REPO_URL;
-    const isStoreLive = Boolean(CONFIG.CHROME_WEB_STORE_URL);
+    const targetUrl = CONFIG.CHROME_WEB_STORE_URL;
+    const isStoreLive = Boolean(targetUrl);
 
     document.querySelectorAll("[data-install-cta]").forEach((el) => {
       if (isStoreLive) {
