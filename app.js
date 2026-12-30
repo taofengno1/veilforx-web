@@ -7,7 +7,8 @@
   // Example: "https://chromewebstore.google.com/detail/veil-for-x/<YOUR_ID>"
   // ===========================================================================
   const CONFIG = {
-    CHROME_WEB_STORE_URL: "",
+    CHROME_WEB_STORE_URL:
+      "https://chromewebstore.google.com/detail/veil-for-x-%E2%80%94-media-hider/fnmocnhjeehnmclcpffombnbceieolbl",
     GITHUB_REPO_URL: "https://github.com/taofengno1/x-media-hider",
   };
 
