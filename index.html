@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veil for X — Read X Without Visual Noise</title>
+    <meta
+      name="description"
+      content="Blur or hide images, GIFs, and videos on X (Twitter) with one click. Native Lights Out, Dim, and Light theme matching. Zero-flash, video-safe, 100% local privacy."
+    />
+    <link rel="canonical" href="https://veilforx.xyz/" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png" />
+    <link rel="apple-touch-icon" sizes="128x128" href="/assets/icon-128.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://veilforx.xyz/" />
+    <meta property="og:title" content="Veil for X — Read X Without Visual Noise" />
+    <meta
+      property="og:description"
+      content="A lightweight Chrome extension that blurs or hides photos, GIFs, and videos on X with a native X interface. 100% local, zero tracking."
+    />
+    <meta property="og:image" content="https://veilforx.xyz/assets/og-image.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Veil for X — Media Hider" />
+    <meta
+      name="twitter:description"
+      content="Blur or hide photos, GIFs, and videos on X with native Lights Out, Dim, and Light theme matching."
+    />
+    <meta name="twitter:image" content="https://veilforx.xyz/assets/og-image.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+      <div class="ambient-grid"></div>
+      <div class="ambient-grain"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Veil for X home">
+          <img
+            src="/assets/icon-48.png"
+            alt="Veil for X icon"
+            width="28"
+            height="28"
+            class="brand-icon"
+          />
+          <span class="brand-name">Veil for X</span>
+          <span class="version-pill">v2.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#demo">Live Demo</a>
+          <a href="#features">Features</a>
+          <a href="#gallery">Screens</a>
+          <a href="/privacy">Privacy</a>
+          <a
+            href="https://github.com/taofengno1/x-media-hider"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <a href="#install" class="btn btn-primary btn-sm" data-install-cta>
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="4" />
+            <line x1="21.17" y1="8" x2="12" y2="8" />
+            <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+            <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+          </svg>
+          <span>Add to Chrome</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Interactive Playground -->
+      <section class="hero" id="demo">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal-up">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Chrome &amp; Chromium Extension · Free &amp; Open Source</span>
+            </div>
+
+            <h1 class="hero-title">
+              Read X without
+              <span class="serif-accent">visual noise.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Veil for X automatically blurs or hides photos, GIFs, and videos across
+              your X timeline — built to blend natively into Lights Out, Dim, and
+              Light themes so you only see media when you choose to.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#install" class="btn btn-primary btn-lg" data-install-cta>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="21.17" y1="8" x2="12" y2="8" />
+                  <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+                  <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+                </svg>
+                <span>Add to Chrome — It’s Free</span>
+              </a>
+
+              <a
+                href="https://github.com/taofengno1/x-media-hider"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-lg"
+              >
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
+                </svg>
+                <span>View Source</span>
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-item">
+                <span class="meta-label">Shortcut</span>
+                <span class="keycaps" title="Try pressing Alt+Shift+H right now">
+                  <kbd>Alt</kbd><span class="key-plus">+</span><kbd>Shift</kbd
+                  ><span class="key-plus">+</span><kbd>H</kbd>
+                </span>
+              </div>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <div class="meta-item">
+                <span class="meta-label">Permissions</span>
+                <span class="meta-value mono">storage only</span>
+              </div>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <div class="meta-item">
+                <span class="meta-label">Telemetry</span>
+                <span class="meta-value mono">0 requests</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Simulator -->
+          <div class="playground-wrap reveal-up" style="--delay: 120ms">
+            <div class="playground-toolbar" role="region" aria-label="Interactive Veil controls">
+              <div class="toolbar-group">
+                <span class="toolbar-label">Veil</span>
+                <div class="pill-switch" role="radiogroup" aria-label="Veil mode">
+                  <button
+                    type="button"
+                    class="pill-opt is-active"
+                    data-sim-mode="blur"
+                    aria-pressed="true"
+                  >
+                    Blur
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-opt"
+                    data-sim-mode="solid"
+                    aria-pressed="false"
+                  >
+                    Solid
+                  </button>
+                  <button
+                    type="button"
+                    class="pill-opt"
+                    data-sim-mode="off"
+                    aria-pressed="false"
+                  >
+                    Off
+                  </button>
+                </div>
+              </div>
+
+              <div class="toolbar-group">
+                <span class="toolbar-label">X Theme</span>
+                <div class="theme-dots" role="radiogroup" aria-label="X theme">
+                  <button
+                    type="button"
+                    class="theme-dot is-active"
+                    data-sim-theme="dark"
+                    title="Lights Out"
+                    aria-label="Lights Out theme"
+                  >
+                    <span class="swatch swatch-dark"></span>
+                    <span>Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-dot"
+                    data-sim-theme="dim"
+                    title="Dim"
+                    aria-label="Dim theme"
+                  >
+                    <span class="swatch swatch-dim"></span>
+                    <span>Dim</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-dot"
+                    data-sim-theme="light"
+                    title="Light"
+                    aria-label="Light theme"
+                  >
+                    <span class="swatch swatch-light"></span>
+                    <span>Light</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="x-window"
+              id="x-simulator"
+              data-x-theme="dark"
+              data-veil-mode="blur"
+            >
+              <div class="x-chrome">
+                <div class="x-traffic" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="x-address">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span>x.com/home</span>
+                </div>
+                <div class="x-status-pill" id="sim-status-pill">
+                  <span class="x-status-dot"></span>
+                  <span id="sim-status-label">Blur Active</span>
+                </div>
+              </div>
+
+              <div class="x-tabs" aria-hidden="true">
+                <div class="x-tab is-active">For you</div>
+                <div class="x-tab">Following</div>
+              </div>
+
+              <div class="x-feed">
+                <!-- Post 1: Single landscape photo -->
+                <article class="x-tweet">
+                  <div class="x-avatar avatar-elena" aria-hidden="true">EP</div>
+                  <div class="x-tweet-body">
+                    <div class="x-tweet-head">
+                      <span class="x-name">Elena Park</span>
+                      <span class="x-handle">@elenapark · 2h</span>
+                    </div>
+                    <p class="x-text">
+                      Golden hour above the clouds from this morning’s ridge hike.
+                      Best view of the year so far.
+                    </p>
+
+                    <div class="x-media-box" data-post-id="post-1" data-revealed="false">
+                      <div class="x-media-visual">
+                        <svg
+                          viewBox="0 0 600 310"
+                          class="art-svg"
+                          role="img"
+                          aria-label="Mountain ridge sunset photography illustration"
+                        >
+                          <defs>
+                            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#131c36" />
+                              <stop offset="48%" stop-color="#4e3d6e" />
+                              <stop offset="78%" stop-color="#d6785c" />
+                              <stop offset="100%" stop-color="#f7c27c" />
+                            </linearGradient>
+                            <radialGradient id="sun1" cx="72%" cy="52%" r="28%">
+                              <stop offset="0%" stop-color="#fff4d6" stop-opacity="1" />
+                              <stop offset="45%" stop-color="#f8b46b" stop-opacity="0.7" />
+                              <stop offset="100%" stop-color="#f8b46b" stop-opacity="0" />
+                            </radialGradient>
+                          </defs>
+                          <rect width="600" height="310" fill="url(#sky1)" />
+                          <rect width="600" height="310" fill="url(#sun1)" />
+                          <circle cx="430" cy="158" r="26" fill="#fff3cf" opacity="0.92" />
+                          <path
+                            d="M0 225 Q110 175 215 210 T420 198 T600 220 L600 310 L0 310 Z"
+                            fill="#33294a"
+                            opacity="0.72"
+                          />
+                          <path
+                            d="M0 250 L95 190 L185 232 L295 162 L410 238 L525 186 L600 228 L600 310 L0 310 Z"
+                            fill="#181726"
+                          />
+                          <path
+                            d="M0 278 Q170 245 330 272 T600 262 L600 310 L0 310 Z"
+                            fill="#0d0e18"
+                          />
+                        </svg>
+                      </div>
+
+                      <div class="veil-overlay" role="button" tabindex="0" aria-label="Reveal photo">
+                        <div class="veil-pill">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                          <span>Show</span>
+                        </div>
+                      </div>
+
+                      <button type="button" class="rehide-pill" aria-label="Hide photo again">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                          <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                          <line x1="2" y1="2" x2="22" y2="22" />
+                        </svg>
+                        <span>Hide</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Post 2: Unified 2-photo grid -->
+                <article class="x-tweet">
+                  <div class="x-avatar avatar-studio" aria-hidden="true">SN</div>
+                  <div class="x-tweet-body">
+                    <div class="x-tweet-head">
+                      <span class="x-name">Studio Notes</span>
+                      <span class="x-handle">@studionotes · 4h</span>
+                    </div>
+                    <p class="x-text">
+                      Two quick shots from last night’s walk through Shinjuku and
+                      today’s desk setup.
+                    </p>
+
+                    <div class="x-media-box" data-post-id="post-2" data-revealed="false">
+                      <div class="x-media-visual x-media-grid-2">
+                        <svg viewBox="0 0 300 240" class="art-svg" role="img" aria-label="Neon Shinjuku alley illustration">
+                          <defs>
+                            <linearGradient id="neonBg" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#0b1021" />
+                              <stop offset="55%" stop-color="#19163a" />
+                              <stop offset="100%" stop-color="#0e2238" />
+                            </linearGradient>
+                          </defs>
+                          <rect width="300" height="240" fill="url(#neonBg)" />
+                          <rect x="24" y="34" width="66" height="170" rx="6" fill="#131933" stroke="#2c3a6e" />
+                          <rect x="205" y="24" width="74" height="185" rx="6" fill="#141830" stroke="#2a3560" />
+                          <rect x="38" y="56" width="38" height="14" rx="3" fill="#ff4d79" opacity="0.9" />
+                          <rect x="38" y="84" width="38" height="10" rx="3" fill="#38bdf8" opacity="0.85" />
+                          <rect x="220" y="48" width="44" height="18" rx="4" fill="#fbbf24" opacity="0.9" />
+                          <rect x="220" y="80" width="44" height="12" rx="3" fill="#f472b6" opacity="0.85" />
+                          <ellipse cx="150" cy="212" rx="95" ry="26" fill="#38bdf8" opacity="0.22" />
+                          <ellipse cx="148" cy="216" rx="50" ry="14" fill="#ff4d79" opacity="0.28" />
+                        </svg>
+
+                        <svg viewBox="0 0 300 240" class="art-svg" role="img" aria-label="Minimal studio desk illustration">
+                          <defs>
+                            <linearGradient id="deskBg" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#dfe6ee" />
+                              <stop offset="100%" stop-color="#bcc8d6" />
+                            </linearGradient>
+                          </defs>
+                          <rect width="300" height="240" fill="url(#deskBg)" />
+                          <rect x="0" y="164" width="300" height="76" fill="#8f6b4e" />
+                          <rect x="66" y="44" width="168" height="104" rx="10" fill="#11161d" />
+                          <rect x="74" y="52" width="152" height="88" rx="6" fill="#1d9bf0" opacity="0.22" />
+                          <rect x="86" y="66" width="84" height="8" rx="4" fill="#e7e9ea" opacity="0.8" />
+                          <rect x="86" y="84" width="124" height="6" rx="3" fill="#94a3b8" opacity="0.7" />
+                          <rect x="86" y="98" width="102" height="6" rx="3" fill="#94a3b8" opacity="0.55" />
+                          <rect x="138" y="148" width="24" height="22" fill="#cbd5e1" />
+                          <rect x="116" y="168" width="68" height="6" rx="3" fill="#94a3b8" />
+                          <circle cx="252" cy="176" r="14" fill="#f8fafc" />
+                        </svg>
+                      </div>
+
+                      <div class="veil-overlay" role="button" tabindex="0" aria-label="Reveal 2 photos">
+                        <div class="veil-pill">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                          <span>Show 2 photos</span>
+                        </div>
+                      </div>
+
+                      <button type="button" class="rehide-pill" aria-label="Hide photos again">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                          <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                          <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                          <line x1="2" y1="2" x2="22" y2="22" />
+                        </svg>
+                        <span>Hide</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Real X-style bottom-right squircle dock toggle -->
+              <button
+                type="button"
+                class="x-dock-toggle"
+                id="sim-dock-toggle"
+                title="Toggle Veil (Alt+Shift+H)"
+                aria-label="Toggle media hiding"
+              >
+                <svg
+                  class="icon-eye-off"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" y1="2" x2="22" y2="22" stroke="#1D9BF0" />
+                </svg>
+                <svg
+                  class="icon-eye"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="playground-caption">
+              Interactive preview — click any covered card to reveal in place, tap
+              <strong>Hide</strong> to re-cover, or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <span class="section-kicker">ENGINEERED FOR CALM READING</span>
+            <h2 class="section-title">
+              Feels built into X,
+              <span class="serif-accent">not bolted on.</span>
+            </h2>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-span-2 reveal-up">
+              <div class="card-tag mono">01 · COVER STYLES</div>
+              <h3>Frosted Blur or Zero-Bleed Solid</h3>
+              <p>
+                Keep a quiet sense of visual rhythm with frosted glass blur, or switch
+                to opaque Solid cards with zero pixel bleed when browsing in cafés,
+                commutes, or open offices.
+              </p>
+              <div class="mini-compare">
+                <div class="mini-pane mini-pane-blur">
+                  <span class="mini-badge">Blur Mode</span>
+                  <span class="mini-pill">Show</span>
+                </div>
+                <div class="mini-pane mini-pane-solid">
+                  <span class="mini-badge">Solid Mode</span>
+                  <span class="mini-pill">Show</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card reveal-up" style="--delay: 80ms">
+              <div class="card-tag mono">02 · ZERO FLASH</div>
+              <h3>Protected before first paint</h3>
+              <p>
+                Injected at <code>document_start</code> with synchronous cached rules,
+                so media never flickers unblurred as new posts stream in.
+              </p>
+              <div class="timeline-bar" aria-hidden="true">
+                <div class="tb-step is-accent"><span>document_start</span></div>
+                <div class="tb-line"></div>
+                <div class="tb-step"><span>Pre-hide CSS</span></div>
+                <div class="tb-line"></div>
+                <div class="tb-step"><span>First Paint</span></div>
+              </div>
+            </article>
+
+            <article class="bento-card reveal-up">
+              <div class="card-tag mono">03 · VIDEO SAFE</div>
+              <h3>Silent until you say so</h3>
+              <p>
+                Covered videos and GIFs are automatically paused under the veil — no
+                surprise autoplay or leaked audio while scrolling.
+              </p>
+            </article>
+
+            <article class="bento-card reveal-up" style="--delay: 80ms">
+              <div class="card-tag mono">04 · MULTI-PHOTO</div>
+              <h3>Unified grid covers</h3>
+              <p>
+                2, 3, and 4-photo posts collapse under a single clean veil with exact
+                counts like <em>“Show 4 photos”</em>, preserving original aspect ratios.
+              </p>
+            </article>
+
+            <article class="bento-card reveal-up" style="--delay: 140ms">
+              <div class="card-tag mono">05 · NATIVE THEMES</div>
+              <h3>Auto-matches X display modes</h3>
+              <p>
+                Reads X’s active palette automatically across Lights Out, Dim, and
+                Light — matching borders, typography, and shadows.
+              </p>
+              <div class="theme-chips" aria-hidden="true">
+                <span class="tchip tchip-dark">#000000 Lights Out</span>
+                <span class="tchip tchip-dim">#15202B Dim</span>
+                <span class="tchip tchip-light">#FFFFFF Light</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-span-3 bento-row reveal-up">
+              <div>
+                <div class="card-tag mono">06 · FINE-GRAINED CONTROLS</div>
+                <h3>Toggle quotes, link cards, dock button — or everything in one keystroke.</h3>
+                <p>
+                  Configure quoted post media, external link preview images, and the
+                  collision-free bottom-right dock button from a crisp dark/light popup.
+                </p>
+              </div>
+              <div class="shortcut-showcase" aria-hidden="true">
+                <kbd>Alt</kbd>
+                <span>+</span>
+                <kbd>Shift</kbd>
+                <span>+</span>
+                <kbd>H</kbd>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Screenshots Gallery -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="gallery-header reveal-up">
+            <div>
+              <span class="section-kicker">IN PRACTICE</span>
+              <h2 class="section-title">
+                Every detail, <span class="serif-accent">native to X.</span>
+              </h2>
+            </div>
+
+            <div class="gallery-tabs" role="tablist" aria-label="Extension screenshots">
+              <button type="button" class="gtab is-active" role="tab" aria-selected="true" data-shot="blur">
+                Blur Mode
+              </button>
+              <button type="button" class="gtab" role="tab" aria-selected="false" data-shot="solid">
+                Solid Privacy
+              </button>
+              <button type="button" class="gtab" role="tab" aria-selected="false" data-shot="reveal">
+                Reveal &amp; Re-Hide
+              </button>
+              <button type="button" class="gtab" role="tab" aria-selected="false" data-shot="popup">
+                Popup Controls
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-stage reveal-up">
+            <img
+              id="gallery-img"
+              src="/assets/screenshot-blur.png"
+              alt="Veil for X Blur Mode on X Lights Out theme"
+              width="1280"
+              height="800"
+              loading="lazy"
+            />
+          </div>
+          <p class="gallery-caption" id="gallery-caption">
+            Frosted Blur Mode blending cleanly into X’s Lights Out theme with unified multi-photo covers.
+          </p>
+        </div>
+      </section>
+
+      <!-- Privacy Audit Band -->
+      <section class="section" id="privacy">
+        <div class="container">
+          <div class="privacy-panel reveal-up">
+            <div class="privacy-copy">
+              <span class="section-kicker">PRIVACY BY ARCHITECTURE</span>
+              <h2>Runs 100% locally.<br /><span class="serif-accent">Nothing leaves your browser.</span></h2>
+              <p>
+                Veil for X only requests Chrome’s <code>storage</code> permission to
+                remember your preferences. No accounts, no analytics scripts, no remote
+                code, and no network requests ever.
+              </p>
+              <div class="privacy-links">
+                <a href="/privacy" class="text-link">Read full Privacy Policy →</a>
+                <a
+                  href="https://github.com/taofengno1/x-media-hider"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  Inspect source on GitHub →
+                </a>
+              </div>
+            </div>
+
+            <dl class="audit-list mono">
+              <div class="audit-row">
+                <dt>Manifest</dt>
+                <dd>Manifest V3</dd>
+              </div>
+              <div class="audit-row">
+                <dt>Permissions</dt>
+                <dd>storage (preferences only)</dd>
+              </div>
+              <div class="audit-row">
+                <dt>Host scope</dt>
+                <dd>x.com &amp; twitter.com</dd>
+              </div>
+              <div class="audit-row">
+                <dt>External requests</dt>
+                <dd class="is-good">0 (strictly offline)</dd>
+              </div>
+              <div class="audit-row">
+                <dt>License</dt>
+                <dd>MIT Open Source</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install CTA -->
+      <section class="section section-install" id="install">
+        <div class="container">
+          <div class="install-box reveal-up">
+            <img
+              src="/assets/icon-128.png"
+              alt="Veil for X"
+              width="56"
+              height="56"
+              class="install-icon"
+            />
+            <h2>Take back your X timeline.</h2>
+            <p>
+              Works on Chrome, Edge, Brave, Arc, and other Chromium browsers. Free
+              forever for core media hiding.
+            </p>
+
+            <div class="install-actions">
+              <a
+                href="https://github.com/taofengno1/x-media-hider"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg"
+                id="cws-primary-btn"
+              >
+                <span>Install Veil for X</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="https://github.com/taofengno1/x-media-hider#installation-local--developer-mode"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-lg"
+              >
+                <span>Manual / Developer Install</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/icon-32.png" alt="" width="20" height="20" />
+          <span>Veil for X</span>
+          <span class="footer-sep">·</span>
+          <span class="mono">veilforx.xyz</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="/privacy">Privacy Policy</a>
+          <a
+            href="https://github.com/taofengno1/x-media-hider"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://github.com/taofengno1/x-media-hider/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Support</a
+          >
+        </div>
+
+        <p class="footer-disclaimer">
+          Independent browser extension. Not affiliated with or endorsed by X Corp.
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="shortcut-toast" role="status" aria-live="polite"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

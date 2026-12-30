@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Veil for X</title>
+    <meta
+      name="description"
+      content="Privacy Policy for Veil for X — Media Hider. 100% local execution, zero tracking, zero analytics, zero external requests."
+    />
+    <link rel="canonical" href="https://veilforx.xyz/privacy" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-grid"></div>
+      <div class="ambient-grain"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <img
+            src="/assets/icon-48.png"
+            alt="Veil for X icon"
+            width="28"
+            height="28"
+            class="brand-icon"
+          />
+          <span class="brand-name">Veil for X</span>
+        </a>
+
+        <a href="/" class="btn btn-ghost btn-sm">← Back to Home</a>
+      </div>
+    </header>
+
+    <main class="doc-main">
+      <div class="container">
+        <article class="doc-card">
+          <span class="section-kicker">LEGAL &amp; TRANSPARENCY</span>
+          <h1>Privacy Policy</h1>
+          <p class="doc-meta">Last updated: December 29, 2026 · Veil for X (Media Hider)</p>
+
+          <p>
+            Veil for X is built with privacy as its core principle. Everything the
+            extension does happens strictly inside your browser.
+          </p>
+
+          <h2>Data Collection</h2>
+          <p>
+            Veil for X <strong>does not collect, store, sell, or transmit</strong>
+            any personal data, browsing history, posts, media content, or usage
+            analytics.
+          </p>
+
+          <h2>Local Storage</h2>
+          <p>
+            The extension uses Chrome’s <code>chrome.storage.sync</code> API (and
+            page-local <code>localStorage</code> strictly as a zero-flash rendering
+            cache on <code>x.com</code> / <code>twitter.com</code>) solely to save
+            your preferences:
+          </p>
+          <ul>
+            <li>Whether media hiding is enabled</li>
+            <li>Selected cover style (<code>blur</code> or <code>solid</code>)</li>
+            <li>Whether to hide media in quoted posts</li>
+            <li>Whether to hide external link preview images</li>
+            <li>Whether to show the on-page quick toggle button</li>
+          </ul>
+          <p>
+            These preferences stay within your browser profile and are never sent to
+            any external server.
+          </p>
+
+          <h2>Permissions</h2>
+          <ul>
+            <li>
+              <strong><code>storage</code></strong>: Saves your extension preferences
+              across browser sessions.
+            </li>
+            <li>
+              <strong>Content scripts on <code>https://x.com/*</code> and
+              <code>https://twitter.com/*</code></strong>: Required solely to apply
+              the blur/solid media overlay and Show/Hide controls on X timelines.
+            </li>
+          </ul>
+
+          <h2>Open Source</h2>
+          <p>
+            The full extension source code is publicly auditable on GitHub at
+            <a
+              href="https://github.com/taofengno1/x-media-hider"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/taofengno1/x-media-hider</a
+            >.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            If you have any questions about this Privacy Policy, please open an issue
+            at
+            <a
+              href="https://github.com/taofengno1/x-media-hider/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+              >github.com/taofengno1/x-media-hider/issues</a
+            >.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/icon-32.png" alt="" width="20" height="20" />
+          <span>Veil for X</span>
+          <span class="footer-sep">·</span>
+          <span class="mono">veilforx.xyz</span>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a
+            href="https://github.com/taofengno1/x-media-hider"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
